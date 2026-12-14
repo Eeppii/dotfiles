@@ -5,21 +5,20 @@ if command -v nvim &>/dev/null; then
   exit 0
 fi
 
-# Taken from https://github.com/neovim/neovim/blob/master/BUILD.md
+# Use the official prebuilt release, see https://github.com/neovim/neovim/releases.
+NEOVIM_VERSION="${NEOVIM_VERSION:-stable}"
+INSTALL_DIR="$HOME/.local/opt"
 
-# Prerequisites
-sudo apt-get install ninja-build gettext cmake curl build-essential -y
+case "$(uname -m)" in
+  x86_64) ARCHIVE="nvim-linux-x86_64" ;;
+  aarch64 | arm64) ARCHIVE="nvim-linux-arm64" ;;
+  *)
+    echo "Unsupported architecture: $(uname -m)"
+    exit 1
+    ;;
+esac
 
-cd /tmp
-
-git clone https://github.com/neovim/neovim
-
-cd neovim
-
-git checkout stable
-
-make CMAKE_BUILD_TYPE=RelWithDebInfo
-
-sudo make install
-
-cd .. && rm -rf neovim
+mkdir -p "$INSTALL_DIR" "$HOME/.local/bin"
+curl -fL "https://github.com/neovim/neovim/releases/download/${NEOVIM_VERSION}/${ARCHIVE}.tar.gz" | tar -xz -C "$INSTALL_DIR"
+ln -sf "$INSTALL_DIR/$ARCHIVE/bin/nvim" "$HOME/.local/bin/nvim"
+echo "Installed $("$HOME/.local/bin/nvim" --version | head -1). Make sure ~/.local/bin is in PATH."

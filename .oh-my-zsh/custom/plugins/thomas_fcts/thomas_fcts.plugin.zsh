@@ -55,20 +55,3 @@ function ros_go() {
     echo "No supported ROS distribution found (checked: ${ros_distros[*]})."
   fi
 }
-# function ros_go() {
-#   # Check if Noetic ROS is installed
-#   if [[ -f /opt/ros/noetic/setup.zsh ]]; then
-#     source /opt/ros/noetic/setup.zsh
-#   # Otherwise, check for Humble ROS
-#   elif [[ -f /opt/ros/humble/setup.zsh ]]; then
-#     source /opt/ros/humble/setup.zsh
-#     # for colcon_cd
-#     source /usr/share/colcon_cd/function/colcon_cd.sh
-#     export _colcon_cd_root=/opt/ros/humble/
-#     # argcomplete for ros2 & colcon
-#     eval "$(/usr/bin/register-python-argcomplete3 ros2)"
-#     eval "$(/usr/bin/register-python-argcomplete3 colcon)"
-#   else
-#     echo "Neither Noetic nor Humble ROS is installed."
-#   fi
-# }

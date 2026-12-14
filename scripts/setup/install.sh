@@ -7,7 +7,7 @@ SCRIPTDIR=$(dirname "$0")
 echo -e "### installing lazygit"
 "$SCRIPTDIR"/lazygit.sh || echo -e "lazygit installation failed"
 
-echo -e "### installing lazyvim"
+echo -e "### installing neovim"
 "$SCRIPTDIR"/neovim.sh || echo -e "neovim installation failed"
 
 echo -e "### installing rust"

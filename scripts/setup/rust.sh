@@ -10,6 +10,6 @@ fi
 # TODO only run this if not yet installed.
 rustup default stable
 # TODO: cargo might be in /opt/cargo/bin/cargo or /home/me/.cargo/bin/cargo. The former needs to run with sudo.
-cargo install alacritty broot dua-cli exa ripgrep
+cargo install ripgrep eza bat broot dua-cli
 # install br for broot
 broot --install

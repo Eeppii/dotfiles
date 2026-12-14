@@ -61,15 +61,15 @@ alias wtf_rbb_data='echo "/srv/rbb_managed/other/real/alphasense/alphasense/"'
 
 # ls
 #alias l='ls -ltrAh'
-# exa, a better ls
-alias ls='exa --icons --git -lagh@'
-alias lt='exa --icons --git -lagh@TL 3'
+# eza, a better ls (maintained fork of exa)
+alias ls='eza --icons --git -lagh@'
+alias lt='eza --icons --git -lagh@TL 3'
 alias lsn='ls --sort newest'
 alias lss='ls --sort size'
 
 # cat
-alias cat='batcat'
-alias cats='batcat --style plain --paging=never'
+alias cat='bat'
+alias cats='bat --style plain --paging=never'
 
 # journal
 alias journal='journalctl -xefa'
@@ -88,5 +88,4 @@ alias add_alias='vim /home/thomas/.aliases'
 
 # tmux
 alias ta='tmux attach'
-alias mux='tmuxinator'
 
