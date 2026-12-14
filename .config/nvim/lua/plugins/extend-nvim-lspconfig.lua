@@ -1,11 +1,10 @@
-local lspconfig = require("lspconfig")
-
 return {
   {
     "neovim/nvim-lspconfig",
     opts = {
       inlay_hints = { enabled = false },
       servers = {
+        -- clangd comes from the LazyVim clangd extra. Uncomment to customise, e.g. to work with gcc.
         --        clangd = {
         --          cmd = {
         --            "clangd",
