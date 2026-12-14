@@ -57,6 +57,7 @@ alias wtf_cspell='echo "cspell lint --no-progress --show-context /path/to/direct
 alias wtf_include='echo "grep -rh '#include' path/to/my_package | sort -u"'
 alias wtf_docker_7s='echo "docker pull docker-registry.7si.ch/sev_dev_testing_jammy_humble:latest"'
 alias wtf_zenoh='echo "7s-dev-message-router <robot>"'
+alias wtf_rbb_data='echo "/srv/rbb_managed/other/real/alphasense/alphasense/"'
 
 # ls
 #alias l='ls -ltrAh'

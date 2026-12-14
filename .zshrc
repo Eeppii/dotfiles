@@ -129,6 +129,9 @@ export PATH="/home/thomas/.cargo/bin:$PATH"
 # yarn
 export PATH="$PATH:/home/thomas/.yarn/bin"
 
+# for 7s-release to work
+export SSH_AUTH_SOCK=~/.1password/agent.sock
+
 # history
 # https://martinheinz.dev/blog/110
 HISTFILE="$HOME/.zsh_history"
@@ -166,3 +169,14 @@ export PATH="$PATH:/home/thomas/.local/bin"
 
 # time all modules
 # zprof
+
+# --- START 7s-dotfiles snippet hook ---
+if [ -d "/home/thomas/.config/zsh/zshrc.d" ]; then
+    for file in "/home/thomas/.config/zsh/zshrc.d"/*.zsh(N); do
+      source "$file"
+    done
+  fi
+# ---  END  7s-dotfiles snippet hook ---
+
+# npm
+export PATH=~/.npm-global/bin:$PATH
