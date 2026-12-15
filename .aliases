@@ -24,7 +24,6 @@ alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 alias lg='lazygit'
 
 # 7s PER development
-alias dev_go='cd ~/ros2/ws;'
 alias clo_go='cd ~/clonestuff;'
 alias spell_check='cspell lint --no-progress --reporter default'
 
@@ -39,8 +38,6 @@ alias vtune_command='echo "vtune -collect hotspots roslaunch <arguments>"'
 alias core_dumps_activate='echo "the core dump files will be created in the directory you run the process from"; ulimit -c unlimited; sudo bash -c "echo 1 > /proc/sys/kernel/core_uses_pid";'
 
 # rbb
-alias ros2_repos_go='cd ~/ros2/repos'
-alias ros2_task='~/ros2/ros2-task'
 
 # apt
 alias up_go='sudo apt update && sudo apt -y upgrade; exit'
