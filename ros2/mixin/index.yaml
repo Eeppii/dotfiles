@@ -1,0 +1,3 @@
+---
+mixin:
+    - jb_cuda_x86.mixin

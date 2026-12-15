@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# Manage isolated ROS2 task workspaces.
+#
+# Layout:
+#   ~/ros2/repos/<repo>      Main clones, kept on the default branch; never edited directly.
+#   ~/ros2/ws/<task>/src/    One git worktree per repo, on branch <task>.
+#   ~/ros2/ws/<task>/{build,install,log}  Private colcon outputs, so tasks never interfere.
+#
+# Usage:
+#   ros2-task new <task> <repo>... [--base <branch>]   Create a workspace (default base: origin/master).
+#   ros2-task add <task> <repo>...                      Add repos to an existing workspace.
+#   ros2-task rm <task>                                 Remove the workspace and its worktrees.
+#   ros2-task ls                                        List workspaces.
+#   ros2-task update                                    Fetch all main clones and fast-forward their default branch.
+#   ros2-task clone <repo> <git-url>                    Clone a new repo into ~/ros2/repos.
+set -euo pipefail
+
+ROOT="${ROS2_ROOT:-$HOME/ros2}"
+REPOS="$ROOT/repos"
+WS="$ROOT/ws"
+
+die() { echo "error: $*" >&2; exit 1; }
+
+usage() { sed -n '2,/^set -/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; }
+
+add_worktrees() {
+    local task="$1" base="$2"; shift 2
+    local repo
+    for repo in "$@"; do
+        [[ -d "$REPOS/$repo/.git" ]] || die "unknown repo '$repo' (not in $REPOS)"
+        mkdir -p "$WS/$task/src"
+        git -C "$REPOS/$repo" fetch -q origin
+        git -C "$REPOS/$repo" worktree add -q -b "$task" "$WS/$task/src/$repo" "$base"
+        echo "added $repo on branch $task"
+    done
+}
+
+default_base() { echo "origin/$(git -C "$REPOS/$1" symbolic-ref --short refs/remotes/origin/HEAD | cut -d/ -f2)"; }
+
+cmd="${1:-}"; shift || true
+case "$cmd" in
+    new)
+        [[ $# -ge 2 ]] || { usage; exit 1; }
+        task="$1"; shift
+        [[ ! -e "$WS/$task" ]] || die "workspace '$task' already exists"
+        base=""; repos=()
+        while [[ $# -gt 0 ]]; do
+            if [[ "$1" == "--base" ]]; then base="$2"; shift 2; else repos+=("$1"); shift; fi
+        done
+        for repo in "${repos[@]}"; do
+            add_worktrees "$task" "${base:-$(default_base "$repo")}" "$repo"
+        done
+        echo "workspace: $WS/$task  (cd there; colcon build; source install/setup.bash)"
+        ;;
+    add)
+        [[ $# -ge 2 ]] || { usage; exit 1; }
+        task="$1"; shift
+        [[ -d "$WS/$task" ]] || die "no workspace '$task'"
+        for repo in "$@"; do add_worktrees "$task" "$(default_base "$repo")" "$repo"; done
+        ;;
+    rm)
+        [[ $# -eq 1 ]] || { usage; exit 1; }
+        task="$1"
+        [[ -d "$WS/$task" ]] || die "no workspace '$task'"
+        for dir in "$WS/$task"/src/*/; do
+            [[ -e "$dir" ]] || continue
+            repo="$(basename "$dir")"
+            git -C "$REPOS/$repo" worktree remove --force "$dir"
+            git -C "$REPOS/$repo" branch -D "$task" >/dev/null 2>&1 || true
+        done
+        rm -rf "$WS/$task"
+        echo "removed $task (local branches deleted; push first if you want to keep work)"
+        ;;
+    ls)
+        for dir in "$WS"/*/; do
+            [[ -e "$dir" ]] && echo "$(basename "$dir"): $(ls "$dir/src" 2>/dev/null | tr '\n' ' ')"
+        done
+        ;;
+    update)
+        for dir in "$REPOS"/*/; do
+            repo="$(basename "$dir")"
+            git -C "$dir" fetch -q --prune origin
+            git -C "$dir" merge -q --ff-only "$(default_base "$repo")" 2>/dev/null \
+                || echo "skipped fast-forward of $repo (not on default branch or diverged)"
+        done
+        ;;
+    clone)
+        [[ $# -eq 2 ]] || { usage; exit 1; }
+        git clone "$2" "$REPOS/$1"
+        ;;
+    shell)
+        [[ $# -ge 1 ]] || { usage; exit 1; }
+        task="$1"; shift
+        [[ -d "$WS/$task" ]] || die "no workspace '$task'"
+        container="${ROS2_CONTAINER:-testing_jammy_jazzy}"
+        [[ "$(docker inspect -f '{{.State.Running}}' "$container" 2>/dev/null)" == "true" ]] \
+            || die "container '$container' is not running; run: ros2-task container up (or reopen ~/ros2/repos in VS Code)"
+        tty_flags=(-i); [[ -t 0 && -t 1 ]] && tty_flags=(-it)
+        exec docker exec "${tty_flags[@]}" -u "$USER" -w "$WS/$task" "$container" "${@:-bash}"
+        ;;
+    container)
+        container="${ROS2_CONTAINER:-testing_jammy_jazzy}"
+        case "${1:-}" in
+            up)
+                # A stopped container (possibly from an older setup) would clash on its fixed name, so recreate it.
+                if docker inspect "$container" >/dev/null 2>&1 \
+                    && [[ "$(docker inspect -f '{{.State.Running}}' "$container")" != "true" ]]; then
+                    docker rm "$container" >/dev/null
+                fi
+                devcontainer up --workspace-folder "$REPOS" \
+                    --config "$REPOS/.devcontainer/$container/devcontainer.json"
+                ;;
+            down) docker stop "$container" ;;
+            status) docker ps -a --filter "name=^${container}$" --format '{{.Names}}: {{.Status}}' ;;
+            *) usage; exit 1 ;;
+        esac
+        ;;
+    *) usage; exit 1 ;;
+esac

@@ -1,0 +1,31 @@
+{
+    "build": {
+        "jb-cuda-x86": {
+            "cmake-args": [
+                "-DBUILD_SHARED_LIBS=On",
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                "-DCMAKE_CXX_FLAGS='-Wall -Wextra -Wpedantic -Wdouble-promotion -Wformat=2 -Wimplicit-fallthrough -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Wpessimizing-move -Wredundant-move -Werror=return-type -Werror=format-security -Wno-register -Wno-c++20-designator -Wno-deprecated-copy -fstack-protector-all -fdiagnostics-color -fno-omit-frame-pointer'",
+                "-DCMAKE_C_COMPILER=gcc-10",
+                "-DCMAKE_CXX_COMPILER=g++-10",
+                "--no-warn-unused-cli"
+            ],
+            "build-base": "build_cuda_x86",
+            "install-base": "install_cuda_x86",
+            "log-base": "log_cuda_x86",
+        }
+    },
+    "test": {
+        "jb-cuda-x86": {
+            "build-base": "build_cuda_x86",
+            "install-base": "install_cuda_x86",
+            "log-base": "log_cuda_x86",
+        },
+    },
+    "test-result": {
+        "jb-cuda-x86": {
+            "test-result-base": "build_cuda_x86",
+            "log-base": "log_cuda_x86",
+        },
+    },
+}
