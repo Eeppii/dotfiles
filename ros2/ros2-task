@@ -96,7 +96,7 @@ case "$cmd" in
         [[ "$(docker inspect -f '{{.State.Running}}' "$container" 2>/dev/null)" == "true" ]] \
             || die "container '$container' is not running; run: ros2-task container up (or reopen ~/ros2/repos in VS Code)"
         tty_flags=(-i); [[ -t 0 && -t 1 ]] && tty_flags=(-it)
-        exec docker exec "${tty_flags[@]}" -u "$USER" -w "$WS/$task" "$container" "${@:-bash}"
+        exec docker exec "${tty_flags[@]}" -u "$USER" -w "$WS/$task" "$container" "${@:-zsh}"
         ;;
     container)
         container="${ROS2_CONTAINER:-testing_jammy_jazzy}"

@@ -24,7 +24,7 @@ This folder is the single place for all ROS2 development. Never create ROS2 work
 ~/ros2/ros2-task update                          # Fast-forwards the main clones.
 ~/ros2/ros2-task clone <repo> <git-url>          # Adds a new repo to repos/.
 ~/ros2/ros2-task container up|down|status      # Starts/stops/inspects the shared devcontainer without VS Code.
-~/ros2/ros2-task shell <task> [cmd...]           # Shell/command in the shared devcontainer, in ws/<task> (e.g. `shell <task> copilot`).
+~/ros2/ros2-task shell <task> [cmd...]           # Zsh (default) or command in the shared devcontainer, in ws/<task> (e.g. `shell <task> copilot`).
 ```
 
 Rules:
