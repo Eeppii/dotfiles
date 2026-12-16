@@ -1,8 +1,8 @@
-alias cl='clear'
 alias scpr='scp -r'
 alias clip='xclip -sel clip'
 alias rsyncp='rsync -avh --info=progress2'
 alias ipa='ip -c a'
+alias suspend_go='systemctl suspend && exit'
 
 # git
 alias git_tree='git log --graph --pretty=oneline --abbrev-commit'
@@ -11,30 +11,25 @@ alias gf='git fetch'
 alias gp='git push'
 alias ga='git add -u'
 alias gamend='git commit --amend'
-alias gpm='git switch master; git pull -t; git switch -'
 alias mgits='mgit . --show -s'
 alias gpnb='git rev-parse --abbrev-ref HEAD | xargs -I {} git push --set-upstream origin {}'
 alias gcp='git cherry-pick'
 alias gpf='git push --force-with-lease'
-alias gsm='git switch master'
 alias gds='git diff --stat'
 alias gstash='git stash -k -u'
 alias gpop='git stash pop'
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 alias lg='lazygit'
 
-# 7s PER development
-alias clo_go='cd ~/clonestuff;'
+# dev
 alias spell_check='cspell lint --no-progress --reporter default'
-
+alias 7s_hyper='. <(curl https://7si.sh)'
 
 # Debugging
 alias vtune_go='source /opt/intel/oneapi/vtune/latest/amplxe-vars.sh; echo "use vtune-gui?"'
 alias vtune_command='echo "vtune -collect hotspots roslaunch <arguments>"'
 # alias config_vtune_activate='echo "use -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS='-fdiagnostics-color -g -fno-omit-frame-pointer' -DENABLE_TIMING=1 -DENABLE_STATISTICS=1 -O2"'
 alias core_dumps_activate='echo "the core dump files will be created in the directory you run the process from"; ulimit -c unlimited; sudo bash -c "echo 1 > /proc/sys/kernel/core_uses_pid";'
-
-# rbb
 
 # apt
 alias up_go='sudo apt update && sudo apt -y upgrade; exit'
@@ -50,26 +45,18 @@ alias wtf_include='echo "grep -rh '#include' path/to/my_package | sort -u"'
 alias wtf_zenoh='echo "7s-dev-message-router <robot>"'
 alias wtf_rbb_data='echo "/srv/rbb_managed/other/real/alphasense/alphasense/"'
 
-# ls
-#alias l='ls -ltrAh'
 # eza, a better ls (maintained fork of exa)
 alias ls='eza --icons --git -lagh@'
 alias lt='eza --icons --git -lagh@TL 3'
 alias lsn='ls --sort newest'
 alias lss='ls --sort size'
 
-# cat
+# bat, a better cat
 alias cat='bat'
 alias cats='bat --style plain --paging=never'
 
 # journal
 alias journal='journalctl -xefa'
-
-# 7s-wakeup inverse
-alias suspend_go='systemctl suspend && exit'
-
-# 7s tools
-alias 7s_hyper='. <(curl https://7si.sh)'
 
 # python
 alias ipython='python -m IPython'
